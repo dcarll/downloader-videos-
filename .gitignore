@@ -1,0 +1,16 @@
+# Node modules
+node_modules/
+
+# Local build artifacts
+dist/
+
+# Portable helper binaries and compiled main app
+*.exe
+_ffmpeg.zip
+
+# Local user downloads
+downloads/
+
+# Log files
+*.log
+.system_generated/

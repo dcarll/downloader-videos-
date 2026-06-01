@@ -1,0 +1,25 @@
+{
+  "name": "video-downloader",
+  "version": "1.0.0",
+  "description": "Premium Video Downloader — Ultra-dark glassmorphism UI powered by yt-dlp",
+  "main": "server.js",
+  "bin": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "build": "node build.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.0"
+  },
+  "pkg": {
+    "assets": [
+      "public/**/*"
+    ],
+    "targets": [
+      "node18-win-x64"
+    ],
+    "outputPath": "dist"
+  }
+}

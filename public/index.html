@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Video Downloader — Premium</title>
+  <meta name="description" content="Download videos from YouTube, TikTok, Instagram, Twitter/X and more. Ultra-fast, premium dark UI powered by yt-dlp." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Animated Background Mesh -->
+  <div class="bg-mesh" aria-hidden="true">
+    <div class="mesh-orb mesh-orb--1"></div>
+    <div class="mesh-orb mesh-orb--2"></div>
+    <div class="mesh-orb mesh-orb--3"></div>
+  </div>
+
+  <main class="app" id="app">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="header__logo">
+        <svg class="header__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        <h1 class="header__title">Video<span class="header__title--accent">DL</span></h1>
+      </div>
+      <p class="header__subtitle">Paste any link. Download anything.</p>
+    </header>
+
+    <!-- URL Input Section -->
+    <section class="input-section" id="input-section">
+      <div class="input-glass">
+        <div class="input-row">
+          <div class="input-wrapper">
+            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+            </svg>
+            <input
+              type="url"
+              id="url-input"
+              class="url-input"
+              placeholder="Paste a YouTube, TikTok, Instagram or any video URL..."
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <button class="btn-clear" id="btn-clear" title="Clear" aria-label="Clear URL">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+              </svg>
+            </button>
+          </div>
+          <button class="btn-fetch" id="btn-fetch">
+            <svg class="btn-fetch__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <span>Analyze</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Loader (hidden by default) -->
+    <div class="loader-section hidden" id="loader-section">
+      <div class="loader-spinner">
+        <svg viewBox="0 0 50 50">
+          <circle cx="25" cy="25" r="20" fill="none" stroke-width="4" stroke="url(#loaderGradient)" stroke-linecap="round" stroke-dasharray="80 200" stroke-dashoffset="0">
+            <animateTransform attributeName="transform" type="rotate" from="0 25 25" to="360 25 25" dur="1.2s" repeatCount="indefinite"/>
+          </circle>
+          <defs>
+            <linearGradient id="loaderGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#8b5cf6"/>
+              <stop offset="100%" stop-color="#06b6d4"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <p class="loader-text">Fetching video info...</p>
+    </div>
+
+    <!-- Video Info Card (hidden by default) -->
+    <section class="info-card hidden" id="info-card">
+      <div class="info-card__inner">
+        <div class="info-card__thumb-wrap">
+          <img id="info-thumbnail" class="info-card__thumb" src="" alt="Video thumbnail" />
+          <span class="info-card__duration" id="info-duration">0:00</span>
+        </div>
+        <div class="info-card__details">
+          <h2 class="info-card__title" id="info-title">Video Title</h2>
+          <div class="info-card__meta">
+            <span class="info-card__tag" id="info-extractor">YouTube</span>
+            <span class="info-card__uploader" id="info-uploader">Channel Name</span>
+          </div>
+          <!-- Quality Selection (populated dynamically by app.js) -->
+          <div class="quality-select" id="quality-select">
+            <!-- JS will generate quality buttons here based on available formats -->
+          </div>
+          <button class="btn-download" id="btn-download">
+            <svg class="btn-download__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span>Download</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Progress Section (hidden by default) -->
+    <section class="progress-section hidden" id="progress-section">
+      <div class="progress-glass">
+        <div class="progress-header">
+          <span class="progress-status" id="progress-status">Downloading...</span>
+          <span class="progress-percent" id="progress-percent">0%</span>
+        </div>
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" id="progress-bar-fill"></div>
+          <div class="progress-bar-glow" id="progress-bar-glow"></div>
+        </div>
+        <div class="progress-stats">
+          <span id="progress-speed">-- MB/s</span>
+          <span id="progress-eta">ETA --:--</span>
+          <span id="progress-size">-- MB</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Complete Section (hidden by default) -->
+    <section class="complete-section hidden" id="complete-section">
+      <div class="complete-glass">
+        <div class="complete-icon-wrap">
+          <svg class="complete-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+          </svg>
+        </div>
+        <h3 class="complete-title">Download Complete!</h3>
+        <p class="complete-filename" id="complete-filename">video.mp4</p>
+        <div class="complete-actions">
+          <button class="btn-action btn-action--open" id="btn-open-file">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            Open File
+          </button>
+          <button class="btn-action btn-action--folder" id="btn-open-folder">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+            Open Folder
+          </button>
+          <button class="btn-action btn-action--new" id="btn-new-download">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            New Download
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- History Section -->
+    <section class="history-section" id="history-section">
+      <div class="history-header">
+        <h2 class="history-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+          </svg>
+          Recent Downloads
+        </h2>
+        <button class="btn-clear-history" id="btn-clear-history" title="Clear history">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+        </button>
+      </div>
+      <div class="history-list" id="history-list">
+        <!-- populated by JS -->
+      </div>
+      <div class="history-empty hidden" id="history-empty">
+        <p>No downloads yet. Paste a URL above to get started!</p>
+      </div>
+    </section>
+
+    <!-- Error Section (hidden by default) -->
+    <section class="error-section hidden" id="error-section">
+      <div class="error-glass">
+        <div class="error-icon-wrap">
+          <svg class="error-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/>
+          </svg>
+        </div>
+        <h3 class="error-title">Something went wrong</h3>
+        <p class="error-message" id="error-message">An error occurred.</p>
+        <button class="btn-action btn-action--new" id="btn-error-retry">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          Try Again
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
